@@ -9,6 +9,7 @@
 //   npm run publish-store -- upload    Uploads a new package as a draft.
 //   npm run publish-store              Uploads and submits it for review.
 //   npm run publish-store -- submit    Submits the uploaded draft for review.
+//   npm run publish-store -- cancel    Cancels the submission pending review.
 //
 // Authenticates as a service account that is linked to the publisher in the
 // Developer Dashboard (Account > Service accounts). Reads the settings from
@@ -169,6 +170,20 @@ if (command === 'status') {
   console.log(JSON.stringify(await fetchStatus(token), null, 2));
 } else if (command === 'upload') {
   console.log(JSON.stringify(await upload(token), null, 2));
+} else if (command === 'cancel') {
+  console.log(
+    JSON.stringify(
+      await call(
+        token,
+        'POST',
+        `${API}/v2/${item}:cancelSubmission`,
+        '{}',
+        'application/json',
+      ),
+      null,
+      2,
+    ),
+  );
 } else if (command === 'submit') {
   console.log(JSON.stringify(await publish(token), null, 2));
 } else if (command === 'publish') {
@@ -176,7 +191,7 @@ if (command === 'status') {
   console.log(JSON.stringify(await publish(token), null, 2));
 } else {
   console.error(
-    `Unknown command "${command}". Use status, upload, submit, or publish.`,
+    `Unknown command "${command}". Use status, upload, submit, cancel, or publish.`,
   );
   process.exit(1);
 }

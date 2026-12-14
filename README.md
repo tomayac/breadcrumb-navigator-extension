@@ -110,8 +110,9 @@ Copy `.env.example` to `.env` and fill in the publisher ID, the item ID, and one
 of the service account options.
 
 `npm run publish-store -- status` shows the item's status,
-`npm run publish-store -- upload` uploads a draft without submitting it, and
-`npm run publish-store -- submit` submits the uploaded draft for review.
+`npm run publish-store -- upload` uploads a draft without submitting it,
+`npm run publish-store -- submit` submits the uploaded draft for review, and
+`npm run publish-store -- cancel` cancels a submission pending review.
 
 ## License
 
