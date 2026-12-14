@@ -1,0 +1,174 @@
+{
+  "extName": {
+    "message": "Breadcrumb Navigator",
+    "description": "Extension name"
+  },
+  "extDesc": {
+    "message": "Navigate up any URL breadcrumb-style: jump to a parent folder, a parent domain, or drop the query in one click.",
+    "description": "Extension description, max. 132 characters"
+  },
+  "actionTitle": {
+    "message": "Navigate this URL breadcrumb-style",
+    "description": "Toolbar button tooltip and keyboard shortcut description"
+  },
+  "unsupportedPage": {
+    "message": "Breadcrumb Navigator works on http:// and https:// pages.",
+    "description": "Popup message on pages that cannot be navigated"
+  },
+  "optionsTitle": {
+    "message": "Breadcrumb Navigator options",
+    "description": "Options page title"
+  },
+  "lookFeel": {
+    "message": "Navigation style",
+    "description": "Options section header"
+  },
+  "lookFeelBreadcrumb": {
+    "message": "Breadcrumb",
+    "description": "Navigation style: one-line breadcrumb trail"
+  },
+  "lookFeelFolder": {
+    "message": "Folder",
+    "description": "Navigation style: list of folder URLs"
+  },
+  "newTabs": {
+    "message": "New tabs",
+    "description": "Options section header"
+  },
+  "newTabsHint": {
+    "message": "Middle-click, Ctrl-click, or ⌘-click a breadcrumb to open it in a new tab. Shift-click opens it in a new window.",
+    "description": "Options hint"
+  },
+  "openInBackground": {
+    "message": "Open new tabs in the background",
+    "description": "Option"
+  },
+  "openInForeground": {
+    "message": "Open new tabs in the foreground",
+    "description": "Option"
+  },
+  "theme": {
+    "message": "Theme",
+    "description": "Options section header"
+  },
+  "themeNovaBlue": {
+    "message": "Nova Blue",
+    "description": "Theme name"
+  },
+  "themeDiscreetBlack": {
+    "message": "Discreet Black",
+    "description": "Theme name"
+  },
+  "themeSimpleWhite": {
+    "message": "Simple White",
+    "description": "Theme name"
+  },
+  "themeSimpleBlue": {
+    "message": "Simple Blue",
+    "description": "Theme name"
+  },
+  "themeCustom": {
+    "message": "Custom",
+    "description": "Theme name of the user's own theme"
+  },
+  "customTheme": {
+    "message": "Custom theme",
+    "description": "Options section header"
+  },
+  "customThemeHint": {
+    "message": "Edit the values below with any CSS value. Changes show up in the preview right away and are saved automatically.",
+    "description": "Options hint"
+  },
+  "startFrom": {
+    "message": "Start from",
+    "description": "Label of the base theme menu"
+  },
+  "applyBase": {
+    "message": "Copy values",
+    "description": "Button that copies a built-in theme's values into the custom theme"
+  },
+  "additionalCss": {
+    "message": "Additional CSS",
+    "description": "Label of the custom CSS text area"
+  },
+  "additionalCssHint": {
+    "message": "Target .crumb, .crumb.host, .crumb.path, .crumb.query, .crumb.hover, .separator, .separator.highlight, and .folders. Maximum about 8 KB.",
+    "description": "Options hint"
+  },
+  "shortcut": {
+    "message": "Keyboard shortcut",
+    "description": "Options section header"
+  },
+  "shortcutHint": {
+    "message": "Open the breadcrumbs with a keyboard shortcut of your choice.",
+    "description": "Options hint"
+  },
+  "openShortcuts": {
+    "message": "Set shortcut",
+    "description": "Button that opens chrome://extensions/shortcuts"
+  },
+  "saved": {
+    "message": "Saved",
+    "description": "Status after saving"
+  },
+  "saveFailed": {
+    "message": "Could not save",
+    "description": "Status after a failed save"
+  },
+  "propPageBackground": {
+    "message": "Popup background",
+    "description": "Theme property"
+  },
+  "propFontFamily": {
+    "message": "Font family",
+    "description": "Theme property"
+  },
+  "propFontSize": {
+    "message": "Font size",
+    "description": "Theme property"
+  },
+  "propCrumbColor": {
+    "message": "Text color",
+    "description": "Theme property"
+  },
+  "propCrumbBackground": {
+    "message": "Background",
+    "description": "Theme property"
+  },
+  "propCrumbBorder": {
+    "message": "Border color",
+    "description": "Theme property"
+  },
+  "propCrumbRadius": {
+    "message": "Corner radius",
+    "description": "Theme property"
+  },
+  "propCrumbShadow": {
+    "message": "Shadow",
+    "description": "Theme property"
+  },
+  "propCrumbTextShadow": {
+    "message": "Text shadow",
+    "description": "Theme property"
+  },
+  "propHoverColor": {
+    "message": "Hover text color",
+    "description": "Theme property"
+  },
+  "propHoverBackground": {
+    "message": "Hover background",
+    "description": "Theme property"
+  },
+  "propHoverBorder": {
+    "message": "Hover border color",
+    "description": "Theme property"
+  },
+  "propHoverTextShadow": {
+    "message": "Hover text shadow",
+    "description": "Theme property"
+  },
+  "propSeparatorColor": {
+    "message": "Separator color",
+    "description": "Theme property"
+  }
+}

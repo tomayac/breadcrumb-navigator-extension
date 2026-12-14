@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+
+# Operating system files
+.DS_Store
+
+# Secrets: Web Store credentials, the signing key, and agent settings
+.env
+keys/
+*.pem
+.claude/

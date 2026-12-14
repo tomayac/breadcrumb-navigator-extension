@@ -1,0 +1,187 @@
+<!doctype html>
+<!--
+  Copyright 2026 Google LLC
+  SPDX-License-Identifier: Apache-2.0
+
+  Staging page for the Chrome Web Store screenshots and promo tile. Serve the
+  repository root over HTTP and open `store-assets/stage.html?...` at
+  1280×800 (or 440×280 with `tile`). Parameters: `url`, `theme`, `lookFeel`,
+  `hover` (crumb index), `caption`, and `tile`.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        width: 1280px;
+        height: 800px;
+        overflow: hidden;
+        font-family: system-ui, sans-serif;
+        background: linear-gradient(135deg, #1a62db, #70b6f2);
+        display: grid;
+        grid-template-rows: auto 1fr;
+      }
+      h1 {
+        margin: 48px 64px 32px;
+        color: #ffffff;
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+      .window {
+        margin: 0 64px;
+        background: #ffffff;
+        border-radius: 12px 12px 0 0;
+        box-shadow: 0 20px 60px rgb(0 0 0 / 35%);
+        position: relative;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 16px;
+        background: #e8edf4;
+        border-radius: 12px 12px 0 0;
+      }
+      .dots span {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin-right: 6px;
+        border-radius: 50%;
+        background: #ff5f57;
+      }
+      .dots span:nth-child(2) {
+        background: #febc2e;
+      }
+      .dots span:nth-child(3) {
+        background: #28c840;
+      }
+      .omnibox {
+        flex: 1;
+        padding: 8px 16px;
+        border-radius: 18px;
+        background: #ffffff;
+        color: #333333;
+        font-size: 15px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .action {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #d4dbe6 url('../icons/icon32.png') center / 20px no-repeat;
+      }
+      .content {
+        padding: 40px;
+        color: #c3cad6;
+      }
+      .content div {
+        height: 18px;
+        margin-bottom: 16px;
+        border-radius: 9px;
+        background: #eef1f5;
+      }
+      .popup {
+        position: absolute;
+        top: 58px;
+        right: 8px;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 6px 24px rgb(0 0 0 / 30%);
+        transform: scale(1.5);
+        transform-origin: top right;
+      }
+      body.tile {
+        width: 440px;
+        height: 280px;
+        display: grid;
+        grid-template-rows: none;
+        place-content: center;
+        justify-items: center;
+        gap: 12px;
+      }
+      body.tile h1 {
+        margin: 0;
+        font-size: 30px;
+      }
+      body.tile .window,
+      body.tile .popup-holder {
+        display: none;
+      }
+      body.tile .logo {
+        width: 80px;
+        height: 80px;
+      }
+      .tile-crumbs {
+        transform: scale(1.1);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import { getCrumbs } from '../crumbs.js';
+      import { renderCrumbs } from '../render.js';
+      import { applyTheme, resolveTheme } from '../themes.js';
+
+      const params = new URLSearchParams(location.search);
+      const url =
+        params.get('url') ??
+        'https://docs.example.com/guide/getting-started/install.html?lang=en';
+      const theme = params.get('theme') ?? 'nova-blue';
+      const lookFeel = params.get('lookFeel') ?? 'breadcrumb';
+
+      const createPopup = (className) => {
+        const host = document.createElement('div');
+        host.className = className;
+        const shadow = host.attachShadow({ mode: 'open' });
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = '../popup.css';
+        const style = document.createElement('style');
+        const page = document.createElement('div');
+        page.className = 'page';
+        shadow.append(link, style, page);
+        applyTheme(host, style, resolveTheme({ theme }));
+        renderCrumbs(page, getCrumbs(url), lookFeel);
+        if (params.has('hover')) {
+          const link =
+            page.querySelectorAll('a.crumb')[Number(params.get('hover'))];
+          link.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+        }
+        return host;
+      };
+
+      if (params.has('tile')) {
+        document.body.className = 'tile';
+        const logo = document.createElement('img');
+        logo.className = 'logo';
+        logo.src = '../icons/icon128.png';
+        const title = document.createElement('h1');
+        title.textContent = 'Breadcrumb Navigator';
+        document.body.append(logo, title, createPopup('tile-crumbs'));
+      } else {
+        const title = document.createElement('h1');
+        title.textContent = params.get('caption') ?? '';
+        const win = document.createElement('div');
+        win.className = 'window';
+        win.innerHTML = `
+          <div class="toolbar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="omnibox"></div>
+            <div class="action"></div>
+          </div>
+          <div class="content">${'<div></div>'.repeat(12)}</div>`;
+        win.querySelector('.omnibox').textContent = url;
+        win.append(createPopup('popup'));
+        document.body.append(title, win);
+      }
+      document.body.dataset.ready = 'true';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+/**
+ * Copyright 2026 Google LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * Structural styles for the breadcrumb trail and the folder list. Themes only
+ * set the `--bn-*` custom properties (see `themes.js`), and custom themes can
+ * add CSS that targets these classes:
+ *
+ * - `.crumbs`: the breadcrumb trail.
+ * - `.crumb`: every link; also `.host`, `.path`, or `.query` in the trail,
+ *   and `.folder` in the folder list.
+ * - `.crumb.hover`: crumbs that the hovered crumb's URL keeps.
+ * - `.separator`: the `.`, `/`, and `?` between crumbs; `.separator.highlight`
+ *   is the slash between the host and the path.
+ * - `.folders`: the folder list.
+ */
+
+:host,
+:root {
+  color-scheme: light;
+  font-family: var(--bn-font-family, system-ui, sans-serif);
+  font-size: var(--bn-font-size, 13px);
+}
+
+body,
+.page {
+  margin: 0;
+  padding: 0.75em;
+  background: var(--bn-page-background, #ffffff);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.35em 0;
+  max-width: 760px;
+}
+
+.crumb {
+  display: inline-block;
+  max-width: 40ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.1em 0.4em;
+  color: var(--bn-crumb-color);
+  background: var(--bn-crumb-background);
+  border: 1px solid var(--bn-crumb-border);
+  border-radius: var(--bn-crumb-radius);
+  box-shadow: var(--bn-crumb-shadow);
+  text-shadow: var(--bn-crumb-text-shadow);
+  text-decoration: none;
+}
+
+.crumb:is(:hover, :focus-visible, .hover) {
+  color: var(--bn-hover-color);
+  background: var(--bn-hover-background);
+  border-color: var(--bn-hover-border);
+  text-shadow: var(--bn-hover-text-shadow);
+}
+
+.crumb:focus-visible {
+  outline: 2px solid var(--bn-separator-color);
+  outline-offset: 1px;
+}
+
+.separator {
+  margin: 0 0.15em;
+  color: var(--bn-separator-color);
+  font-weight: bold;
+}
+
+.separator.highlight {
+  font-size: 1.2em;
+}
+
+.folders {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folders li + li {
+  margin-top: 0.5em;
+}
+
+.folders .crumb {
+  max-width: 760px;
+}
+
+.message {
+  margin: 0;
+  max-width: 40ch;
+  color: #444444;
+  font-family: system-ui, sans-serif;
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  Copyright 2026 Google LLC
+  SPDX-License-Identifier: Apache-2.0
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="optionsTitle"></title>
+    <link rel="icon" href="icons/icon32.png" />
+    <link rel="stylesheet" href="options.css" />
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon128.png" alt="" width="48" height="48" />
+      <h1 data-i18n="optionsTitle"></h1>
+      <output id="status" role="status"></output>
+    </header>
+
+    <main>
+      <section>
+        <h2 data-i18n="lookFeel"></h2>
+        <div class="choices" id="look-feel"></div>
+      </section>
+
+      <section>
+        <h2 data-i18n="newTabs"></h2>
+        <p class="hint" data-i18n="newTabsHint"></p>
+        <label class="radio">
+          <input type="radio" name="openInForeground" value="false" />
+          <span data-i18n="openInBackground"></span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="openInForeground" value="true" />
+          <span data-i18n="openInForeground"></span>
+        </label>
+      </section>
+
+      <section>
+        <h2 data-i18n="theme"></h2>
+        <div class="choices" id="themes"></div>
+      </section>
+
+      <section id="custom-theme" hidden>
+        <h2 data-i18n="customTheme"></h2>
+        <p class="hint" data-i18n="customThemeHint"></p>
+        <div class="toolbar">
+          <label>
+            <span data-i18n="startFrom"></span>
+            <select id="base-theme"></select>
+          </label>
+          <button type="button" id="apply-base" data-i18n="applyBase"></button>
+        </div>
+        <div class="preview-sticky" id="custom-preview"></div>
+        <div class="properties" id="properties"></div>
+        <label class="block">
+          <span data-i18n="additionalCss"></span>
+          <textarea id="custom-css" rows="8" spellcheck="false"></textarea>
+        </label>
+        <p class="hint" data-i18n="additionalCssHint"></p>
+      </section>
+
+      <section>
+        <h2 data-i18n="shortcut"></h2>
+        <p class="hint">
+          <span data-i18n="shortcutHint"></span>
+          <button
+            type="button"
+            id="open-shortcuts"
+            data-i18n="openShortcuts"
+          ></button>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

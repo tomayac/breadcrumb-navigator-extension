@@ -1,0 +1,174 @@
+{
+  "extName": {
+    "message": "Breadcrumb Navigator",
+    "description": "Extension name"
+  },
+  "extDesc": {
+    "message": "Navigiere URLs per Breadcrumbs: mit einem Klick zum übergeordneten Verzeichnis, zur Hauptdomain oder ohne Query.",
+    "description": "Extension description, max. 132 characters"
+  },
+  "actionTitle": {
+    "message": "Diese URL per Breadcrumbs navigieren",
+    "description": "Toolbar button tooltip and keyboard shortcut description"
+  },
+  "unsupportedPage": {
+    "message": "Breadcrumb Navigator funktioniert auf http://- und https://-Seiten.",
+    "description": "Popup message on pages that cannot be navigated"
+  },
+  "optionsTitle": {
+    "message": "Breadcrumb Navigator Optionen",
+    "description": "Options page title"
+  },
+  "lookFeel": {
+    "message": "Navigationsstil",
+    "description": "Options section header"
+  },
+  "lookFeelBreadcrumb": {
+    "message": "Breadcrumb",
+    "description": "Navigation style: one-line breadcrumb trail"
+  },
+  "lookFeelFolder": {
+    "message": "Verzeichnis",
+    "description": "Navigation style: list of folder URLs"
+  },
+  "newTabs": {
+    "message": "Neue Tabs",
+    "description": "Options section header"
+  },
+  "newTabsHint": {
+    "message": "Mittelklick, Strg-Klick oder ⌘-Klick auf ein Breadcrumb öffnet es in einem neuen Tab. Umschalt-Klick öffnet es in einem neuen Fenster.",
+    "description": "Options hint"
+  },
+  "openInBackground": {
+    "message": "Neue Tabs im Hintergrund öffnen",
+    "description": "Option"
+  },
+  "openInForeground": {
+    "message": "Neue Tabs im Vordergrund öffnen",
+    "description": "Option"
+  },
+  "theme": {
+    "message": "Theme",
+    "description": "Options section header"
+  },
+  "themeNovaBlue": {
+    "message": "Nova Blue",
+    "description": "Theme name"
+  },
+  "themeDiscreetBlack": {
+    "message": "Discreet Black",
+    "description": "Theme name"
+  },
+  "themeSimpleWhite": {
+    "message": "Simple White",
+    "description": "Theme name"
+  },
+  "themeSimpleBlue": {
+    "message": "Simple Blue",
+    "description": "Theme name"
+  },
+  "themeCustom": {
+    "message": "Eigenes Theme",
+    "description": "Theme name of the user's own theme"
+  },
+  "customTheme": {
+    "message": "Eigenes Theme",
+    "description": "Options section header"
+  },
+  "customThemeHint": {
+    "message": "Bearbeite die Werte unten mit beliebigen CSS-Werten. Änderungen erscheinen sofort in der Vorschau und werden automatisch gespeichert.",
+    "description": "Options hint"
+  },
+  "startFrom": {
+    "message": "Ausgehend von",
+    "description": "Label of the base theme menu"
+  },
+  "applyBase": {
+    "message": "Werte übernehmen",
+    "description": "Button that copies a built-in theme's values into the custom theme"
+  },
+  "additionalCss": {
+    "message": "Zusätzliches CSS",
+    "description": "Label of the custom CSS text area"
+  },
+  "additionalCssHint": {
+    "message": "Verfügbare Selektoren: .crumb, .crumb.host, .crumb.path, .crumb.query, .crumb.hover, .separator, .separator.highlight und .folders. Maximal etwa 8 KB.",
+    "description": "Options hint"
+  },
+  "shortcut": {
+    "message": "Tastenkürzel",
+    "description": "Options section header"
+  },
+  "shortcutHint": {
+    "message": "Öffne die Breadcrumbs mit einem Tastenkürzel deiner Wahl.",
+    "description": "Options hint"
+  },
+  "openShortcuts": {
+    "message": "Tastenkürzel festlegen",
+    "description": "Button that opens chrome://extensions/shortcuts"
+  },
+  "saved": {
+    "message": "Gespeichert",
+    "description": "Status after saving"
+  },
+  "saveFailed": {
+    "message": "Speichern fehlgeschlagen",
+    "description": "Status after a failed save"
+  },
+  "propPageBackground": {
+    "message": "Popup-Hintergrund",
+    "description": "Theme property"
+  },
+  "propFontFamily": {
+    "message": "Schriftart",
+    "description": "Theme property"
+  },
+  "propFontSize": {
+    "message": "Schriftgröße",
+    "description": "Theme property"
+  },
+  "propCrumbColor": {
+    "message": "Textfarbe",
+    "description": "Theme property"
+  },
+  "propCrumbBackground": {
+    "message": "Hintergrund",
+    "description": "Theme property"
+  },
+  "propCrumbBorder": {
+    "message": "Rahmenfarbe",
+    "description": "Theme property"
+  },
+  "propCrumbRadius": {
+    "message": "Eckenradius",
+    "description": "Theme property"
+  },
+  "propCrumbShadow": {
+    "message": "Schatten",
+    "description": "Theme property"
+  },
+  "propCrumbTextShadow": {
+    "message": "Textschatten",
+    "description": "Theme property"
+  },
+  "propHoverColor": {
+    "message": "Textfarbe bei Hover",
+    "description": "Theme property"
+  },
+  "propHoverBackground": {
+    "message": "Hintergrund bei Hover",
+    "description": "Theme property"
+  },
+  "propHoverBorder": {
+    "message": "Rahmenfarbe bei Hover",
+    "description": "Theme property"
+  },
+  "propHoverTextShadow": {
+    "message": "Textschatten bei Hover",
+    "description": "Theme property"
+  },
+  "propSeparatorColor": {
+    "message": "Farbe der Trennzeichen",
+    "description": "Theme property"
+  }
+}
